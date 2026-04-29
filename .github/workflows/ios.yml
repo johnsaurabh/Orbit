@@ -1,0 +1,19 @@
+name: iOS
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate project
+        run: xcodegen generate
+      - name: Test
+        run: xcodebuild test -project Orbit.xcodeproj -scheme Orbit -destination 'platform=iOS Simulator,name=iPhone 15'
+
